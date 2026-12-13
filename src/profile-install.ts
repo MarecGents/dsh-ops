@@ -111,7 +111,10 @@ export function profileCommand(operation: ProfileOperation, { profile, dshCli, d
   const target = aliases[profile]
   const directory = path.join(dshHome(), 'profiles', target)
   if (!fs.existsSync(path.join(directory, 'package.json'))) throw new Error(`Initialize the target DSH application/profile first: ${directory}`)
-  const version = readManifest(path.join(PACKAGE_ROOT, 'package.json')).version
+  const selfManifest = readManifest(path.join(PACKAGE_ROOT, 'package.json'))
+  const version = selfManifest.version
+  // This fork publishes under a scoped name; never assume the upstream package name.
+  const packageName = typeof selfManifest.name === 'string' ? selfManifest.name : 'dsh-ops'
   if (operation === 'status') {
     const manifest = readManifest(path.join(directory, 'package.json'))
     const dependencies = record(manifest.dependencies) ? manifest.dependencies : undefined
@@ -119,11 +122,11 @@ export function profileCommand(operation: ProfileOperation, { profile, dshCli, d
     const profileManifest = record(dsh?.profile) ? dsh.profile : undefined
     const bundles = profileManifest?.bundles ?? []
     if (!Array.isArray(bundles) && typeof bundles !== 'string') throw new Error('Invalid profile bundles: expected an array.')
-    console.log(JSON.stringify({ profile: target, directory, dependency: dependencies?.['dsh-ops'] ?? null, enabled: bundles.includes('dsh-ops') }, null, 2))
+    console.log(JSON.stringify({ profile: target, directory, dependency: dependencies?.[packageName] ?? null, enabled: bundles.includes(packageName) }, null, 2))
     return 0
   }
   const args = ['plugin', '--profile', target, operation === 'install' ? 'add' : 'remove',
-    operation === 'install' ? (process.env.DSH_OPS_INSTALL_SPEC ?? `dsh-ops@${version}`) : 'dsh-ops']
+    operation === 'install' ? (process.env.DSH_OPS_INSTALL_SPEC ?? `${packageName}@${version}`) : packageName]
   let command = dshCli ?? process.env.DSH_OPS_DSH_CLI
   let prefix: string[] = []
   if (!command && target === 'desktop') {
