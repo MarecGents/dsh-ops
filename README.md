@@ -2,7 +2,7 @@
   <img src="docs/assets/readme/dsh-ops-header.svg" alt="dsh-ops 表头" width="640">
 </p>
 
-> **Modified fork — `@marecgents/dsh-ops` 0.5.8.** This build adapts the upstream
+> **Modified fork — `@marecgents/dsh-ops` 0.5.9.** This build adapts the upstream
 > [T-Auto/dsh-ops](https://github.com/T-Auto/dsh-ops) `main` (which carries unreleased DSH 0.3
 > tool-registry work) for **DSH 0.3.0-rc.1**, published under the `@marecgents` npm scope.
 > Upstream copyright and the MIT license are retained (`LICENSE`, `NOTICE`, `licenses/`).
@@ -27,13 +27,6 @@
 </p>
 
 # dsh-ops
-
-> **Modified fork — @marecgents/dsh-ops 0.5.8.** This build adapts the upstream
-> [T-Auto/dsh-ops](https://github.com/T-Auto/dsh-ops) `main` (which carries unreleased
-> DSH 0.3 tool-registry work) for **DSH 0.3.0-rc.1**, and is published under the
-> `@marecgents` npm scope. Upstream copyright and the MIT license are retained; see
-> `LICENSE`, `NOTICE` and `licenses/`. Only packaging/identity and the client-module
-> registration id were changed; runtime behaviour is upstream's.
 
 以提高token效率为目的，提供新增的ops系列工具并隐藏部分官方工具为方案的插件，低改动面，低侵入性，与其他插件广泛兼容。
 

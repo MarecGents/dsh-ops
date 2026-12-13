@@ -5,6 +5,18 @@ All notable changes to this package are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.9] — 2026-12-13 — rebuilt Windows native worker
+
+- Rebuild `runtime/win32-x64/dsh-ops-worker.exe` from this branch's `native/` source. The 0.5.7
+  binary reused by 0.5.8 lacked the worker operation `discover_tool` (PTC `ops_discover_tool`)
+  and the unreleased worker-side fixes (mtime preservation, glob brace/character-class patterns,
+  Windows `PINNED`/`UNPINNED` handling); on DSH 0.3.0-rc.1 the old worker answered
+  `discover_tool` with `POLICY_DENIED`, so dynamic tool discovery was unusable.
+- Re-stamp `runtime/win32-x64/provenance.json` with the rebuilt digest and 0.5.9.
+- 0.5.8 published the fork identity/engines/client-registration fix for DSH 0.3.0-rc.1.
+- Non-Windows worker binaries remain the upstream 0.5.7 builds (envelope protocol is still
+  version 1, so they load; they lack the same worker-side fixes).
+
 ## [Unreleased]
 
 - Respect scoped tool visibility and conditional registration on the DSH 0.3 registry (#1147).
